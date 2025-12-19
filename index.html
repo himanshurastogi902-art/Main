@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Entry Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+    form, table {
+      background: white;
+      padding: 20px;
+      max-width: 1100px;
+      margin: auto;
+      border-radius: 8px;
+      box-shadow: 0 0 10px #ccc;
+    }
+    .form-group {
+      margin-bottom: 10px;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+      transition: border-color 0.3s;
+    }
+    input:focus, textarea:focus {
+      border-color: #28a745;
+      outline: none;
+    }
+    button {
+      padding: 10px 15px;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s;
+    }
+    button:hover {
+      background: #218838;
+    }
+    .download-btn {
+      background: #007bff;
+      margin: 10px 5px;
+    }
+    .download-btn:hover {
+      background: #0056b3;
+    }
+    .delete-btn {
+      background: red;
+      color: white;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background-color 0.3s;
+    }
+    .delete-btn:hover {
+      background: #cc0000;
+    }
+    table {
+      margin-top: 20px;
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      word-wrap: break-word;
+      font-size: 14px;
+    }
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+    th {
+      background: #28a745;
+      color: white;
+      padding: 12px 8px;
+      text-align: left;
+      vertical-align: middle;
+      /* Set min-width for columns */
+      min-width: 80px;
+      word-wrap: break-word;
+      white-space: normal;
+    }
+    /* Set specific min widths for some important columns */
+    th:nth-child(1) { min-width: 70px; }  /* Rupees */
+    th:nth-child(2) { min-width: 120px; } /* Name */
+    th:nth-child(5) { min-width: 140px; } /* Address */
+    th:nth-child(7) { min-width: 110px; } /* Mobile */
+    th:nth-child(14) { min-width: 70px; } /* Delete */
+    
+    td {
+      padding: 8px 8px;
+      cursor: pointer;
+      vertical-align: middle;
+      background-color: #f9f9f9;
+      transition: background-color 0.3s;
+      overflow-wrap: break-word;
+      white-space: normal;
+    }
+    td.editing {
+      background-color: #fff7d1;
+      cursor: text;
+      padding: 0;
+    }
+    td input, td textarea {
+      width: 100%;
+      height: 100%;
+      border: none;
+      padding: 6px 8px;
+      box-sizing: border-box;
+      font-size: 14px;
+      resize: vertical;
+      font-family: inherit;
+    }
+    td input:focus, td textarea:focus {
+      outline: 2px solid #28a745;
+      background-color: #fff7d1;
+    }
+  </style>
+</head>
+<body>
+
+<h2 style="text-align:center">Entry Form</h2>
+
+<form id="entryForm">
+  <input type="hidden" name="id" id="id" />
+  
+  <div class="form-group">
+    <label for="rupees">Rupees (₹)</label>
+    <input type="number" name="rupees" id="rupees" required />
+  </div>
+
+  <div class="form-group">
+    <label for="name">Name</label>
+    <input type="text" name="name" id="name" required />
+  </div>
+
+  <div class="form-group">
+    <label for="sonName">SO / WO</label>
+    <input type="text" name="sonName" id="sonName" />
+  </div>
+
+  <div class="form-group">
+    <label for="caste">Caste</label>
+    <input type="text" name="caste" id="caste" />
+  </div>
+
+  <div class="form-group">
+    <label for="address">Address</label>
+    <textarea name="address" id="address" rows="3"></textarea>
+  </div>
+
+  <div class="form-group">
+    <label for="area">Area</label>
+    <input type="text" name="area" id="area" />
+  </div>
+
+  <div class="form-group">
+    <label for="mobile">Mobile Number</label>
+    <input
+      type="tel"
+      name="mobile"
+      id="mobile"
+      pattern="[0-9]{10}"
+      placeholder="10-digit mobile number"
+    />
+  </div>
+
+  <div class="form-group">
+    <label for="item">Item</label>
+    <input type="text" name="item" id="item" required />
+  </div>
+
+  <div class="form-group">
+    <label for="weight">Weight (g)</label>
+    <input type="number" name="weight" step="0.01" id="weight" required />
+  </div>
+
+  <div class="form-group">
+    <label for="dateDeposit">Date Deposit</label>
+    <input type="date" name="dateDeposit" id="dateDeposit" required />
+  </div>
+
+  <div class="form-group">
+    <label for="interest">Interest (%)</label>
+    <input type="number" name="interest" step="0.01" id="interest" />
+  </div>
+
+  <div class="form-group">
+    <label for="shopName">Shop Name</label>
+    <input type="text" name="shopName" id="shopName" required />
+  </div>
+
+  <div class="form-group">
+    <label for="dateWithdraw">Date Withdraw</label>
+    <input type="date" name="dateWithdraw" id="dateWithdraw" />
+  </div>
+
+  <button type="submit">Submit</button>
+</form>
+
+<div style="text-align:center; margin-top: 10px;">
+  <a href="/export-excel" download>
+    <button class="download-btn">Download Excel File</button>
+  </a>
+  <button class="delete-btn" onclick="deleteAllEntries()">Delete All Entries</button>
+</div>
+
+<h3 style="text-align:center; margin-top: 40px;">All Entries</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Rupees</th>
+      <th>Name</th>
+      <th>SO / WO</th>
+      <th>Caste</th>
+      <th>Address</th>
+      <th>Area</th>
+      <th>Mobile</th>
+      <th>Item</th>
+      <th>Weight (g)</th>
+      <th>Date Deposit</th>
+      <th>Interest (%)</th>
+      <th>Shop Name</th>
+      <th>Date Withdraw</th>
+      <th>Delete</th>
+    </tr>
+  </thead>
+  <tbody id="entryTableBody"></tbody>
+</table>
+
+<script>
+  const form = document.getElementById('entryForm');
+  const tableBody = document.getElementById('entryTableBody');
+
+  async function loadEntries() {
+    const res = await fetch('/entries');
+    const entries = await res.json();
+    tableBody.innerHTML = '';
+
+    entries.forEach(entry => {
+      const row = document.createElement('tr');
+
+      // Create cells for each field (except id)
+      // Last cell is delete button
+      row.innerHTML = `
+        <td data-field="rupees" data-id="${entry.id}">${entry.rupees || ''}</td>
+        <td data-field="name" data-id="${entry.id}">${entry.name || ''}</td>
+        <td data-field="sonName" data-id="${entry.id}">${entry.sonName || ''}</td>
+        <td data-field="caste" data-id="${entry.id}">${entry.caste || ''}</td>
+        <td data-field="address" data-id="${entry.id}">${entry.address || ''}</td>
+        <td data-field="area" data-id="${entry.id}">${entry.area || ''}</td>
+        <td data-field="mobile" data-id="${entry.id}">${entry.mobile || ''}</td>
+        <td data-field="item" data-id="${entry.id}">${entry.item || ''}</td>
+        <td data-field="weight" data-id="${entry.id}">${entry.weight || ''}</td>
+        <td data-field="dateDeposit" data-id="${entry.id}">${entry.dateDeposit || ''}</td>
+        <td data-field="interest" data-id="${entry.id}">${entry.interest || ''}</td>
+        <td data-field="shopName" data-id="${entry.id}">${entry.shopName || ''}</td>
+        <td data-field="dateWithdraw" data-id="${entry.id}">${entry.dateWithdraw || ''}</td>
+        <td><button class="delete-btn" onclick="deleteEntry('${entry.id}')">Delete</button></td>
+      `;
+
+      tableBody.appendChild(row);
+    });
+
+    addEditableCells();
+  }
+
+  function addEditableCells() {
+    const cells = tableBody.querySelectorAll('td[data-field]');
+    cells.forEach(cell => {
+      cell.addEventListener('dblclick', () => {
+        if (cell.querySelector('input,textarea')) return; // Already editing
+
+        const currentValue = cell.textContent.trim();
+        const field = cell.dataset.field;
+        const id = cell.dataset.id;
+
+        let inputElem;
+        if (field === 'address') {
+          inputElem = document.createElement('textarea');
+          inputElem.rows = 3;
+        } else if (field === 'dateDeposit' || field === 'dateWithdraw') {
+          inputElem = document.createElement('input');
+          inputElem.type = 'date';
+          inputElem.value = currentValue || '';
+        } else if (field === 'rupees' || field === 'weight' || field === 'interest') {
+          inputElem = document.createElement('input');
+          inputElem.type = 'number';
+          inputElem.step = 'any';
+          inputElem.value = currentValue || '';
+        } else if (field === 'mobile') {
+          inputElem = document.createElement('input');
+          inputElem.type = 'tel';
+          inputElem.pattern = '[0-9]{10}';
+          inputElem.value = currentValue || '';
+        } else {
+          inputElem = document.createElement('input');
+          inputElem.type = 'text';
+          inputElem.value = currentValue || '';
+        }
+
+        cell.classList.add('editing');
+        cell.textContent = '';
+        cell.appendChild(inputElem);
+        inputElem.focus();
+
+        // Save on Enter or blur
+        inputElem.addEventListener('keydown', async (e) => {
+          if (e.key === 'Enter' && !(inputElem.tagName === 'TEXTAREA' && !e.shiftKey)) {
+            e.preventDefault();
+            inputElem.blur();
+          } else if (e.key === 'Escape') {
+            // Cancel editing
+            cell.classList.remove('editing');
+            cell.textContent = currentValue;
+          }
+        });
+
+        inputElem.addEventListener('blur', async () => {
+          const newValue = inputElem.value.trim();
+          if (newValue === currentValue) {
+            // No change
+            cell.classList.remove('editing');
+            cell.textContent = currentValue;
+            return;
+          }
+          // Validate mobile if applicable
+          if (field === 'mobile' && newValue && !/^\d{10}$/.test(newValue)) {
+            alert('Mobile number must be exactly 10 digits.');
+            inputElem.focus();
+            return;
+          }
+
+          // Prepare update payload
+          const updateData = { id };
+          updateData[field] = newValue;
+
+          try {
+            const res = await fetch('/update-entry', {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(updateData),
+            });
+
+            const result = await res.json();
+            if (res.ok) {
+              cell.classList.remove('editing');
+              cell.textContent = newValue;
+            } else {
+              alert(result.message || 'Update failed.');
+              cell.classList.remove('editing');
+              cell.textContent = currentValue;
+            }
+          } catch (err) {
+            alert('Error updating entry.');
+            cell.classList.remove('editing');
+            cell.textContent = currentValue;
+          }
+        });
+      });
+    });
+  }
+
+  async function deleteEntry(id) {
+    if (!confirm('Are you sure you want to delete this entry?')) return;
+    const res = await fetch(`/delete/${id}`, { method: 'DELETE' });
+    const result = await res.json();
+    alert(result.message);
+    loadEntries();
+  }
+
+  async function deleteAllEntries() {
+    if (!confirm('Are you sure you want to delete ALL entries?')) return;
+    const res = await fetch('/delete-all', { method: 'DELETE' });
+    const result = await res.json();
+    alert(result.message);
+    loadEntries();
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+
+    const res = await fetch('/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+
+    const result = await res.json();
+    alert(result.message);
+    form.reset();
+    loadEntries();
+  });
+
+  loadEntries(); // Initial load
+</script>
+
+</body>
+</html>
